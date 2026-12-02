@@ -14,7 +14,7 @@ import {
   rejectDealer,
 } from '../services/dealerService';
 
-import './DealerRequests.css';
+import './dealerRequests.css';
 
 export default function DealerRequests() {
   const [requests, setRequests] = useState([]);
