@@ -1,0 +1,264 @@
+
+.dealer-page {
+  width: 100%;
+  color: #073b4c;
+}
+
+.dealer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.dealer-header h2 {
+  font-size: 25px;
+  margin: 0 0 7px;
+}
+
+.dealer-header p {
+  color: #718096;
+  margin: 0;
+  font-size: 14px;
+}
+
+.dealer-refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #dce5e8;
+  border-radius: 8px;
+  background: white;
+  color: #087e8b;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dealer-refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dealer-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.dealer-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #edf0f2;
+  border-radius: 12px;
+}
+
+.dealer-stat-card > svg {
+  color: #087e8b;
+  flex-shrink: 0;
+}
+
+.dealer-stat-card.pending > svg {
+  color: #d69e2e;
+}
+
+.dealer-stat-card.approved > svg {
+  color: #22966c;
+}
+
+.dealer-stat-card.rejected > svg {
+  color: #dc5555;
+}
+
+.dealer-stat-card h3 {
+  font-size: 23px;
+  margin: 0 0 4px;
+}
+
+.dealer-stat-card p {
+  color: #718096;
+  font-size: 13px;
+  margin: 0;
+}
+
+.dealer-message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.dealer-message.error {
+  background: #fff0f0;
+  color: #c53030;
+}
+
+.dealer-message.success {
+  background: #e9f8f0;
+  color: #21845b;
+}
+
+.dealer-table-container {
+  background: white;
+  border: 1px solid #edf0f2;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dealer-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.dealer-table-heading h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.dealer-table-heading span {
+  color: #087e8b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dealer-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dealer-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.dealer-table th,
+.dealer-table td {
+  padding: 15px 18px;
+  text-align: left;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 13px;
+}
+
+.dealer-table th {
+  background: #f8fafb;
+  color: #718096;
+  font-weight: 600;
+}
+
+.dealer-table td {
+  color: #4a5568;
+}
+
+.dealer-table .dealer-name {
+  color: #073b4c;
+  font-weight: 600;
+}
+
+.dealer-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.dealer-status.pending {
+  background: #fff7df;
+  color: #a87916;
+}
+
+.dealer-status.approved {
+  background: #e5f7ee;
+  color: #21845b;
+}
+
+.dealer-status.rejected {
+  background: #fff0f0;
+  color: #c53030;
+}
+
+.dealer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.approve-btn,
+.reject-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.approve-btn {
+  background: #e5f7ee;
+  color: #21845b;
+}
+
+.reject-btn {
+  background: #fff0f0;
+  color: #c53030;
+}
+
+.approve-btn:disabled,
+.reject-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dealer-no-action {
+  color: #a0aec0;
+}
+
+.dealer-empty {
+  padding: 45px 20px;
+  text-align: center;
+  color: #718096;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .dealer-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dealer-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dealer-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .dealer-stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .dealer-stat-card h3 {
+    font-size: 19px;
+  }
+
+  .dealer-table-heading {
+    padding: 15px;
+  }
+}
