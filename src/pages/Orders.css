@@ -420,3 +420,233 @@
     padding: 17px;
   }
 }
+
+/* ORDER STATUS COLORS */
+
+.status-confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-shipped {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.status-out_for_delivery {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+/* STATUS DROPDOWN HOVER */
+
+.order-status-select:hover,
+.modal-status-select:hover {
+  border-color: #087e8b;
+}
+
+.order-status-select:focus,
+.modal-status-select:focus {
+  outline: 2px solid #087e8b33;
+  border-color: #087e8b;
+}
+
+/* SUMMARY CARD HOVER */
+
+.order-summary-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 16px rgba(23, 50, 77, 0.08);
+}
+
+/* PAYMENT VERIFICATION BUTTON */
+
+.verify-payment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #e0f2f1;
+  color: #087e8b;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.verify-payment-btn:hover {
+  background: #ccebe8;
+}
+
+.verify-payment-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* MODAL RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .order-modal {
+    max-height: 94vh;
+    border-radius: 11px;
+  }
+
+  .order-modal-header {
+    padding: 16px;
+  }
+
+  .modal-product-row {
+    font-size: 12px;
+  }
+
+  .modal-total strong {
+    font-size: 19px;
+  }
+}
+
+/* =================================
+   ADMIN DELIVERY TRACKING TIMELINE
+================================= */
+
+.admin-order-tracking {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 20px 0;
+  padding: 5px 0;
+}
+
+.admin-tracking-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  position: relative;
+  min-height: 65px;
+}
+
+/* Vertical connector line */
+.admin-tracking-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 35px;
+  width: 2px;
+  height: 30px;
+  background: #dce5eb;
+}
+
+/* Completed connector */
+.admin-tracking-step:has(.admin-tracking-circle.completed):not(:last-child)::after {
+  background: #087e8b;
+}
+
+/* Tracking circle */
+.admin-tracking-circle {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #edf1f4;
+  color: #8295a3;
+  border: 2px solid #dce5eb;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 1;
+  transition: all 0.2s ease;
+}
+
+/* Completed steps */
+.admin-tracking-circle.completed {
+  background: #087e8b;
+  color: #ffffff;
+  border-color: #087e8b;
+}
+
+/* Current step */
+.admin-tracking-circle.current {
+  background: #e0f2f1;
+  color: #087e8b;
+  border: 2px solid #087e8b;
+  box-shadow: 0 0 0 4px rgba(8, 126, 139, 0.12);
+}
+
+/* Tracking labels */
+.admin-tracking-label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 7px;
+}
+
+.admin-tracking-label span {
+  color: #718096;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-tracking-circle.completed + .admin-tracking-label span {
+  color: #34495e;
+  font-weight: 600;
+}
+
+.admin-tracking-label small {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #e0f2f1;
+  color: #087e8b;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Cancelled order */
+.admin-cancelled-notice {
+  padding: 14px 16px;
+  margin: 15px 0;
+  border-radius: 9px;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .admin-order-tracking {
+    margin: 15px 0;
+  }
+
+  .admin-tracking-step {
+    min-height: 60px;
+    gap: 12px;
+  }
+
+  .admin-tracking-circle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 12px;
+  }
+
+  .admin-tracking-step:not(:last-child)::after {
+    left: 15px;
+    top: 33px;
+    height: 27px;
+  }
+
+  .admin-tracking-label span {
+    font-size: 12px;
+  }
+}
+
